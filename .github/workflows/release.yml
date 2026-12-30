@@ -12,8 +12,8 @@ jobs:
     name: Publish
     runs-on: xcode-27
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup-tools
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup-tools
       - name: Verify version
         run: |
           tag="${GITHUB_REF_NAME#v}"
