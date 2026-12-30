@@ -1,0 +1,38 @@
+name: Bilanz
+
+options:
+  deploymentTarget:
+    macOS: "27.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+
+packages:
+  BilanzCore:
+    path: BilanzCore
+
+targets:
+  Bilanz:
+    type: application
+    platform: macOS
+    sources:
+      - App
+    dependencies:
+      - package: BilanzCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.shinking02.bilanz
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
+        # Ad-hoc signing: no Apple Developer Program membership.
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_HARDENED_RUNTIME: YES
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+    scheme:
+      testTargets:
+        - package: BilanzCore/BilanzCoreTests

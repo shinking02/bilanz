@@ -1,0 +1,6 @@
+[tools]
+terraform = "1.17.3"
+xcodegen = "2.49.1"
+
+[settings]
+locked = true
