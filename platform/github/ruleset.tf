@@ -30,6 +30,7 @@ resource "github_repository_ruleset" "bilanz_default_branch" {
           "Test",
           "Validate (cloudflare)",
           "Validate (github)",
+          "Verify lockfile",
         ])
 
         content {
