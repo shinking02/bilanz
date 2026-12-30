@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-tools
+      - name: Verify version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          app="$(sed -n 's/^ *MARKETING_VERSION: *//p' project.yml)"
+          cask="$(sed -n 's/^ *version "\(.*\)"$/\1/p' Casks/bilanz.rb)"
+          if [ "$tag" != "$app" ] || [ "$tag" != "$cask" ]; then
+            echo "::error::Version mismatch: tag=$tag app=$app cask=$cask"
+            exit 1
+          fi
+      - run: xcodegen generate
+      - run: >
+          xcodebuild build
+          -project Bilanz.xcodeproj
+          -scheme Bilanz
+          -configuration Release
+          -destination 'generic/platform=macOS'
+          -derivedDataPath build
+      - run: ditto -c -k --keepParent build/Build/Products/Release/Bilanz.app Bilanz.zip
+      - run: gh release create "$GITHUB_REF_NAME" Bilanz.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
