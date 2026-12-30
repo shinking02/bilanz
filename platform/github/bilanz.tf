@@ -31,5 +31,7 @@ resource "github_repository_ruleset" "bilanz_default_branch" {
   rules {
     deletion         = true
     non_fast_forward = true
+
+    pull_request {}
   }
 }
