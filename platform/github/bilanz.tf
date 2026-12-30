@@ -33,5 +33,22 @@ resource "github_repository_ruleset" "bilanz_default_branch" {
     non_fast_forward = true
 
     pull_request {}
+
+    required_status_checks {
+      dynamic "required_check" {
+        for_each = toset([
+          "Build",
+          "Lint",
+          "Test",
+          "Validate (cloudflare)",
+          "Validate (github)",
+        ])
+
+        content {
+          context        = required_check.value
+          integration_id = local.github_actions_app_id
+        }
+      }
+    }
   }
 }
