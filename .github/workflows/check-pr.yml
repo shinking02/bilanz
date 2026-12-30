@@ -59,3 +59,14 @@ jobs:
       - run: terraform fmt -check
       - run: terraform init -backend=false -input=false
       - run: terraform validate
+
+  result:
+    name: Result
+    # A skipped check counts as passing, so this has to run even when a needed job fails.
+    if: always()
+    needs: [lint, test, build, verify-lockfile, validate]
+    runs-on: ubuntu-latest
+    steps:
+      - run: jq --exit-status 'all(.[]; .result == "success")' <<< "$NEEDS"
+        env:
+          NEEDS: ${{ toJSON(needs) }}

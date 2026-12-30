@@ -23,20 +23,9 @@ resource "github_repository_ruleset" "bilanz_default_branch" {
     pull_request {}
 
     required_status_checks {
-      dynamic "required_check" {
-        for_each = toset([
-          "Build",
-          "Lint",
-          "Test",
-          "Validate (cloudflare)",
-          "Validate (github)",
-          "Verify lockfile",
-        ])
-
-        content {
-          context        = required_check.value
-          integration_id = local.github_actions_app_id
-        }
+      required_check {
+        context        = "Result"
+        integration_id = local.github_actions_app_id
       }
     }
   }
