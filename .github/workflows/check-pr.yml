@@ -15,26 +15,33 @@ jobs:
     name: Lint
     runs-on: xcode-27
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup-tools
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup-tools
       - run: swift format lint --strict --recursive .
 
   test:
     name: Test
     runs-on: xcode-27
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup-tools
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup-tools
       - run: swift test --package-path BilanzCore
 
   build:
     name: Build
     runs-on: xcode-27
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup-tools
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup-tools
       - run: xcodegen generate
       - run: xcodebuild build -project Bilanz.xcodeproj -scheme Bilanz -destination 'platform=macOS'
+
+  verify-lockfile:
+    name: Verify lockfile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: github/gh-actions-lock@verify/v0.5.1
 
   validate:
     name: Validate
@@ -47,8 +54,8 @@ jobs:
       run:
         working-directory: platform/${{ matrix.module }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup-tools
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup-tools
       - run: terraform fmt -check
       - run: terraform init -backend=false -input=false
       - run: terraform validate
