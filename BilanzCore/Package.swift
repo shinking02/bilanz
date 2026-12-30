@@ -16,6 +16,9 @@ let package = Package(
             name: "BilanzCore",
             dependencies: [.product(name: "GRDB", package: "GRDB.swift")]
         ),
-        .testTarget(name: "BilanzCoreTests", dependencies: ["BilanzCore"]),
+        .testTarget(
+            name: "BilanzCoreTests",
+            dependencies: ["BilanzCore", .product(name: "GRDB", package: "GRDB.swift")]
+        ),
     ]
 )
