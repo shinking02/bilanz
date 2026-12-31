@@ -1,4 +1,4 @@
-name: Bilanz
+name: Flow
 
 options:
   deploymentTarget:
@@ -11,25 +11,25 @@ settings:
     CURRENT_PROJECT_VERSION: 1
 
 packages:
-  BilanzCore:
-    path: BilanzCore
+  FlowCore:
+    path: FlowCore
 
 targets:
-  Bilanz:
+  Flow:
     type: application
     platform: macOS
     sources:
       - App
     dependencies:
-      - package: BilanzCore
+      - package: FlowCore
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.shinking02.bilanz
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.shinking02.flow
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
         # Ad-hoc signing: no Apple Developer Program membership.
         CODE_SIGN_IDENTITY: "-"
-        CODE_SIGN_ENTITLEMENTS: App/Bilanz.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/Flow.entitlements
         ENABLE_HARDENED_RUNTIME: YES
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         SWIFT_APPROACHABLE_CONCURRENCY: YES
@@ -39,4 +39,4 @@ targets:
           CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
     scheme:
       testTargets:
-        - package: BilanzCore/BilanzCoreTests
+        - package: FlowCore/FlowCoreTests

@@ -1,4 +1,4 @@
-import BilanzCore
+import FlowCore
 import Foundation
 import GRDB
 import Testing
@@ -14,7 +14,7 @@ private func withRawConnection(
     _ body: (AppDatabase, DatabaseQueue) async throws -> Void
 ) async throws {
     try await withTemporaryDirectory { directory in
-        let url = directory.appending(path: "bilanz.sqlite")
+        let url = directory.appending(path: "flow.sqlite")
         let database = try AppDatabase.open(at: url)
         try await body(database, DatabaseQueue(path: url.path))
     }

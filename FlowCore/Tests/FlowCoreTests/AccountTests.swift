@@ -1,4 +1,4 @@
-import BilanzCore
+import FlowCore
 import Testing
 
 @Test func listsAccountsByName() async throws {

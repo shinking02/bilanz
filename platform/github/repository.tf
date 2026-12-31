@@ -1,5 +1,5 @@
-resource "github_repository" "bilanz" {
-  name        = "bilanz"
+resource "github_repository" "flow" {
+  name        = "flow"
   description = "A macOS app for tracking personal assets and cash flow"
   visibility  = "public"
 

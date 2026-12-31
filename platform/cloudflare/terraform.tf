@@ -11,7 +11,7 @@ terraform {
   # R2 speaks the S3 API. The endpoint and credentials come from
   # AWS_ENDPOINT_URL_S3, AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.
   backend "s3" {
-    bucket = "bilanz-tfstate"
+    bucket = "flow-tfstate"
     key    = "cloudflare.tfstate"
     region = "auto"
 

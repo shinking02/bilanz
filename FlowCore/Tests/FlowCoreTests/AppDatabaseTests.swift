@@ -1,4 +1,4 @@
-import BilanzCore
+import FlowCore
 import Foundation
 import Testing
 
@@ -10,7 +10,7 @@ import Testing
     let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: directory) }
-    let url = directory.appending(path: "bilanz.sqlite")
+    let url = directory.appending(path: "flow.sqlite")
 
     _ = try AppDatabase.open(at: url)
     _ = try AppDatabase.open(at: url)

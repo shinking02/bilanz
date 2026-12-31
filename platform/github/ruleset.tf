@@ -3,9 +3,9 @@ locals {
   github_actions_app_id = 15368
 }
 
-resource "github_repository_ruleset" "bilanz_default_branch" {
+resource "github_repository_ruleset" "flow_default_branch" {
   name        = "default-branch"
-  repository  = github_repository.bilanz.name
+  repository  = github_repository.flow.name
   target      = "branch"
   enforcement = "active"
 
