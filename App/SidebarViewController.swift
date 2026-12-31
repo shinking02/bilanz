@@ -14,8 +14,6 @@ final class SidebarViewController: NSViewController, NSTableViewDataSource, NSTa
         tableView.style = .sourceList
         tableView.rowSizeStyle = .default
         tableView.allowsEmptySelection = false
-        // A table holding keyboard focus draws its selection in the accent color.
-        tableView.refusesFirstResponder = true
         tableView.dataSource = self
         tableView.delegate = self
 
@@ -51,6 +49,10 @@ final class SidebarViewController: NSViewController, NSTableViewDataSource, NSTa
         return cell
     }
 
+    func tableView(_ tableView: NSTableView, rowViewForRow row: Int) -> NSTableRowView? {
+        UnemphasizedRowView()
+    }
+
     func tableViewSelectionDidChange(_ notification: Notification) {
         selection = destinations[tableView.selectedRow]
         onSelectionChange()
@@ -70,5 +72,13 @@ final class SidebarViewController: NSViewController, NSTableViewDataSource, NSTa
         cell.textField = textField
 
         return cell
+    }
+}
+
+/// A row that draws its selection the same whether or not its table has keyboard focus.
+private final class UnemphasizedRowView: NSTableRowView {
+    override var isEmphasized: Bool {
+        get { false }
+        set {}
     }
 }
