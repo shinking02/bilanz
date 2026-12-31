@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: $/.github/actions/setup-tools
-      - run: swift test --package-path BilanzCore
+      - run: swift test --package-path FlowCore
 
   build:
     name: Build
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: $/.github/actions/setup-tools
       - run: xcodegen generate
-      - run: xcodebuild build -project Bilanz.xcodeproj -scheme Bilanz -destination 'platform=macOS'
+      - run: xcodebuild build -project Flow.xcodeproj -scheme Flow -destination 'platform=macOS'
 
   verify-lockfile:
     name: Verify lockfile
