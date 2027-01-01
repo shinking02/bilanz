@@ -16,7 +16,17 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "口座"
+            "value" : "連携先"
+          }
+        }
+      }
+    },
+    "Add Account" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連携先を追加"
           }
         }
       }
@@ -27,6 +37,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "資産"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戻る"
           }
         }
       }

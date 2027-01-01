@@ -2,17 +2,18 @@ import SwiftUI
 
 struct DestinationView: View {
     let destination: Destination
+    let accountsNavigation: AccountsNavigation
 
     var body: some View {
-        ScrollView {
-            Text(destination.title)
-                .font(.largeTitle.bold())
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .scenePadding(.horizontal)
+        switch destination {
+        case .accounts:
+            AccountsView(navigation: accountsNavigation)
+        case .assets, .cashFlow:
+            Page(title: destination.title) {}
         }
     }
 }
 
 #Preview {
-    DestinationView(destination: .assets)
+    DestinationView(destination: .assets, accountsNavigation: AccountsNavigation())
 }
